@@ -16,16 +16,16 @@ snapshot <- "2025-11-01"
 snapshot_date <- ymd(snapshot)
 app_seed <- 597
 
+listings_full <- readRDS("data/listings_full.rds")
+amenities_list <- readRDS("data/amenities_list.rds")
+neighborhoods <- readRDS("data/neighborhoods.rds")
+
 summary_stats <- list(
   n_listings = nrow(listings_full),
   n_distinct_hosts = n_distinct(listings_full$host_id),
   n_reviews_total = sum(listings_full$n_reviews, na.rm = TRUE),
   snapshot_date = snapshot_date
 )
-
-listings_full <- readRDS("data/listings_full.rds")
-amenities_list <- readRDS("data/amenities_list.rds")
-neighbourhoods <- readRDS("data/neighborhoods.rds")
 
 explore_vars <- list(
   "Price (nightly)" = list(col = "price_numeric", type = "numeric"),
